@@ -17,7 +17,6 @@ function FindProxyForURL(url, host) {
     ) {
         return "DIRECT";
     }
-    if (shExpMatch(host, "*.zhimg.com")) { return "DIRECT"; }
 
     // 检测代理主机是否可解析
     if (isResolvable("192.168.0.2")) {
