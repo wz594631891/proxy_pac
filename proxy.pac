@@ -1,22 +1,12 @@
 function FindProxyForURL(url, host) {
-    var direct = "DIRECT";
-    var proxy = "PROXY 110.42.36.9:8080";  // 这里用你的代理服务器
+    // 代理地址
+    var proxy = "PROXY 192.168.0.2:7897";
 
-  // 1. Gemini 相关域名
-    if (dnsDomainIs(host, "gemini.google.com") || 
-        dnsDomainIs(host, "generativelanguage.googleapis.com") ||
-        shExpMatch(host, "*.gemini.google.com")) {
+    // 检测代理主机是否可解析
+    if (isResolvable("192.168.0.2")) {
         return proxy;
     }
 
-    // 2. Copilot / Bing / Microsoft AI 相关域名
-    if (dnsDomainIs(host, "copilot.microsoft.com") ||
-        dnsDomainIs(host, "sydney.bing.com") ||
-        dnsDomainIs(host, "edgeservices.bing.com") ||
-        shExpMatch(host, "*.copilot.microsoft.com")) {
-        return proxy;
-    }
-
-    // 其他全部直连
-    return direct;
+    // 如果不可解析（电脑关机或不在局域网），则直连
+    return "DIRECT";
 }
