@@ -7,32 +7,7 @@
 function FindProxyForURL(url, host) {
     var proxy = "PROXY 192.168.0.2:7897";
 
-    // 检查是否为知乎相关域名（包含 App 端常用静态资源）
-    if (
-        shExpMatch(host, "*.zhihu.com") ||
-        shExpMatch(host, "*.zhimg.com") ||
-        shExpMatch(host, "*.zhihu.io") ||      // 知乎短链接及部分内部接口
-        shExpMatch(host, "zhihu-video.com") || // 知乎视频云
-        shExpMatch(host, "*.vzuu.com")         // 知乎视频相关
-    ) {
-        return "DIRECT";
-    }
-
-    // 其他国内常用网站直连
-    if (
-        dnsDomainIs(host, "bilibili.com") ||
-        dnsDomainIs(host, "baidu.com") ||
-        dnsDomainIs(host, "qq.com") ||
-        dnsDomainIs(host, "weibo.com") ||
-        dnsDomainIs(host, "taobao.com") ||
-        dnsDomainIs(host, "jd.com") ||
-        dnsDomainIs(host, "douyin.com") ||
-        dnsDomainIs(host, "kuaishou.com") ||
-        dnsDomainIs(host, "163.com") ||
-        dnsDomainIs(host, "sina.com.cn")
-    ) {
-        return "DIRECT";
-    }
+  
 
 
 
