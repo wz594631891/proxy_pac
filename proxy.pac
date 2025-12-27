@@ -34,12 +34,7 @@ function FindProxyForURL(url, host) {
         return "DIRECT";
     }
 
-    // 局域网 IP 段直连
-    if (isInNet(host, "127.0.0.0", "255.0.0.0") ||
-        isInNet(host, "192.168.0.0", "255.255.0.0") ||
-        isInNet(host, "10.0.0.0", "255.0.0.0")) {
-        return "DIRECT";
-    }
+
 
     // 检测代理主机是否可解析，不可解析则直连
     if (isResolvable("192.168.0.2")) {
